@@ -7,9 +7,23 @@ Start with three lives and a 100-shot magazine. Dodge descending aliens, shoot t
 ## Run the game
 
 1. Clone the repository or download and extract the ZIP. Name the sketch folder `ModernGalaxy` so it matches [ModernGalaxy.pde](ModernGalaxy.pde). Keep all the `.pde` files and the `data/` folder together.
-2. Open the sketch in [Processing](https://processing.org/) in **Java mode**. The original project targets Processing 3 and uses the P2D renderer at 1536 × 960.
+2. Open the sketch in [Processing](https://processing.org/) in **Java mode**. The original project targets Processing 3.5.4 and uses the P2D renderer at 1536 × 960.
 3. In **Sketch → Import Library → Add Library**, search for **Minim** and install it for music and sound effects.
 4. Click **Run**, press any key at the welcome screen, then click **Play Game**. The countdown lasts three seconds.
+
+## Embed on a website
+
+Run `python web/build.py` with Emscripten installed. Copy the contents of `web/dist/` to `/games/modern-galaxy/` on your static host and paste this into your page.
+
+```html
+<iframe title="Modern Galaxy" src="/games/modern-galaxy/"
+  loading="lazy" allow="autoplay; fullscreen" allowfullscreen
+  style="display:block;width:100%;aspect-ratio:8/5;border:0"></iframe>
+```
+
+Click inside the game to focus it and enable sound. The web version keeps **Return To Game**, **Controls**, and **Settings** in the pause menu. The desktop version also has **Quit Game**.
+
+See the [web build guide](web/README.md) for the local preview and hosting requirements.
 
 ## Controls
 
