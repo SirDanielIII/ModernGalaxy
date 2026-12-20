@@ -208,6 +208,7 @@ boolean secondaryGun = false;
 //////Bomb = Medkit
 boolean bomb = false;
 boolean powerupBomb = false;
+int bombFrame = 1;
 PImage Bomb;
 int nukeRange;
 //////Minigun
@@ -328,10 +329,9 @@ void setup() {
   stage4BY = -stage4AH;
   stage4BH = stage4B.height;
   ////Sprites
-  //////Ship Explosion
+  //////Shared explosion sprites. P2D scales them at draw time for the ship and bomb.
   for (int e = 1; e < shipDeath.length; e++) {
     shipDeath[e] = loadImage("ShipExplosion"+ str(e+1)+".png");
-    shipDeath[e].resize(300, 300);
   }
   //--------------------------|
   //Different Enemy Types

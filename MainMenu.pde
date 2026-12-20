@@ -28,7 +28,9 @@ void MainMenu() {
   shipInvulnerability = false;
   currentBullet = 0;
   secondaryGun = false;
-  shipDeath[shipDeathFrame].resize(300, 300);
+  shipDeathFrame = 1;
+  bombFrame = 1;
+  powerupBomb = false;
   powerupChance = 0;
   powerupY = -50;
   minigunBullets = 0;

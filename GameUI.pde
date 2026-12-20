@@ -57,8 +57,7 @@ void UI() {
   if (lives == 0) {
     if (CurrentSong == 3) BoomBigShaq.play();
     else SHIPGOBOOM.play();
-    shipDeath[shipDeathFrame].resize(300, 300);
-    image(shipDeath[shipDeathFrame], shipX, shipY);
+    image(shipDeath[shipDeathFrame], shipX, shipY, 300, 300);
     shipDeathFrame++;
     if (shipDeathFrame == 48) {
       shipDeathFrame = 1;

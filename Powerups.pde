@@ -17,7 +17,7 @@ void powerups() {
   }
   //--------------------------|
   //Ship Collision
-  if (lives != 0) {
+  if (lives != 0 && dropVisible) {
     powerHitbox = distance(shipX, shipY, powerupX, powerupY);
     if (powerHitbox < shipH) {
       if (bomb == true) {
@@ -46,7 +46,7 @@ void powerups() {
   }
   //----------------------------------------------------------------|
   //When Powerup Is Shot
-  powerupBulletCollision();
+  if (dropVisible) powerupBulletCollision();
   ////Powerup #1 - Bomb
   if (powerupBomb == true) {
     for (int i = 0; i < aliens.length; i++) {
@@ -66,12 +66,11 @@ void powerups() {
         }
       }
     }
-    shipDeath[shipDeathFrame].resize(1200, 1200);
-    image(shipDeath[shipDeathFrame], powerupX, powerupY);
+    image(shipDeath[bombFrame], powerupX, powerupY, 1200, 1200);
     dropVisible = false;
-    shipDeathFrame++;
-    if (shipDeathFrame == 48) {
-      shipDeathFrame = 1;
+    bombFrame++;
+    if (bombFrame == shipDeath.length) {
+      bombFrame = 1;
       powerupBomb = false;
       powerupY = -50;
       dropVisible = true;
