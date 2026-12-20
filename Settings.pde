@@ -139,5 +139,5 @@ void Settings() {
   fill(255, 50);
   text("ICS2O1-01", 1521, 895);
   text("Programmed By Daniel Zhuo", 1521, 920);
-  text("MODERN GALAXY v1.01 FULL RELEASE", 1521, 945);
+  text("MODERN GALAXY v1.02 FULL RELEASE", 1521, 945);
 }

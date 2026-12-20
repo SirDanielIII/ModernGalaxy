@@ -1,19 +1,19 @@
 # Modern Galaxy
 
-**v1.01** · A Processing arcade shooter by Daniel Zhuo (Sir Daniel III)
+**v1.02** · A Processing arcade shooter by Daniel Zhuo (Sir Daniel III)
 
 Start with three lives and a 100-shot magazine. Dodge descending aliens, shoot the larger ones for more points, and decide whether to catch each power-up or shoot it. Catching a bomb gives you an extra life. Shooting it clears nearby aliens.
 
 ## Run the game
 
-1. Clone the repository or download and extract the ZIP. Name the sketch folder `ModernGalaxy` so it matches [ModernGalaxy.pde](ModernGalaxy.pde). Keep all the `.pde` files and the `data/` folder together.
+1. Extract `ModernGalaxy-1.02.zip` or clone the repository. The sketch folder must be named `ModernGalaxy` to match [ModernGalaxy.pde](ModernGalaxy.pde). Keep all the `.pde` files and the `data/` folder together.
 2. Open the sketch in [Processing](https://processing.org/) in **Java mode**. The original project targets Processing 3.5.4 and uses the P2D renderer at 1536 × 960.
 3. In **Sketch → Import Library → Add Library**, search for **Minim** and install it for music and sound effects.
 4. Click **Run**, press any key at the welcome screen, then click **Play Game**. The countdown lasts three seconds.
 
 ## Embed on a website
 
-Run `python web/build.py` with Emscripten installed. Copy the contents of `web/dist/` to `/games/modern-galaxy/` on your static host and paste this into your page.
+Extract `ModernGalaxy-1.02-web.zip` into `/games/modern-galaxy/` on your static host and paste this into your page. The archive has `index.html` at its root. To build from source, run `python web/build.py` with Emscripten installed and deploy the contents of `web/dist/`.
 
 ```html
 <iframe title="Modern Galaxy" src="/games/modern-galaxy/"
