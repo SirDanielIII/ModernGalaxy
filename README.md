@@ -8,7 +8,7 @@ A *Space Invaders*-inspired shooter for the **Galaxy Game** assignment in my Gra
 
 ## Embed the game on a website
 
-Extract the [v1.02 web ZIP](https://github.com/SirDanielIII/Modern_Galaxy/releases/download/v1.02/ModernGalaxy-1.02-web.zip) into `/games/modern-galaxy/` on your site. If you cloned the repository, you can also copy the contents of [releases/1.02/web](releases/1.02/web/) there. Keep `index.html`, `data/` and the other files together. Serve the game over HTTP or HTTPS, with `.wasm` as `application/wasm` and `.js` and `.mjs` as JavaScript.
+Extract the [v1.03 web ZIP](https://github.com/SirDanielIII/Modern_Galaxy/releases/download/v1.03/ModernGalaxy-1.03-web.zip) into `/games/modern-galaxy/` on your site. If you cloned the repository, you can also copy the contents of [releases/1.03/web](releases/1.03/web/) there. Keep `index.html`, `data/` and the other files together. Serve the game over HTTP or HTTPS, with `.wasm` as `application/wasm` and `.js` and `.mjs` as JavaScript.
 
 ```html
 <iframe
@@ -34,10 +34,10 @@ python -m http.server 8737 --bind 127.0.0.1 --directory web
 
 Open the [iframe preview](http://127.0.0.1:8737/preview.html) or the [standalone game](http://127.0.0.1:8737/dist/). The builder translates the Processing tabs into a temporary C++ file, compiles the game logic to WebAssembly and copies the original images, audio and fonts unchanged into `web/dist/`.
 
-With Node.js installed, run `node web/test.mjs` in a second terminal to check the copied assets, all 47 explosion frames and the pause menu. See the [web build guide](web/README.md) for more detail.
+With Node.js installed, run `node web/test.mjs` in a second terminal to check the copied assets, all 47 explosion frames, the pause menu and shots still in flight when a weapon runs out. See the [web build guide](web/README.md) for more detail.
 
-## Run the Processing game (v1.02)
+## Run the Processing game (v1.03)
 
-1. Extract [ModernGalaxy-1.02.zip](https://github.com/SirDanielIII/Modern_Galaxy/releases/download/v1.02/ModernGalaxy-1.02.zip) or clone the repository into a folder named `ModernGalaxy`. Keep all 16 `.pde` tabs and the `data/` folder together.
+1. Extract [ModernGalaxy-1.03.zip](https://github.com/SirDanielIII/Modern_Galaxy/releases/download/v1.03/ModernGalaxy-1.03.zip) or clone the repository into a folder named `ModernGalaxy`. Keep all 16 `.pde` tabs and the `data/` folder together.
 2. Open **Processing 3.5.4** in Java mode. Go to **Sketch → Import Library → Add Library…** and install **Minim** for music and sound effects.
 3. Open [ModernGalaxy.pde](ModernGalaxy.pde), click **Run** and press any key to reach the main menu.

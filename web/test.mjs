@@ -13,7 +13,7 @@ const images = files.map(file => {
 
 const explosions = [], labels = [];
 const sprites = [], boxes = [], sounds = [];
-let prompt;
+let prompt, score;
 assert.doesNotMatch(read('dist/index.html').toString(), /Main%20Menu|Loading Modern Galaxy|Click or press/i);
 const game = await createGalaxy({
   instantiateWasm(imports, ready) {
@@ -36,6 +36,7 @@ const game = await createGalaxy({
     },
     label(value, x, y, font, size, horizontal, vertical, color) {
       labels.push(value);
+      if (x === 128 && y === 285) score = Number(value);
       if (value === 'Press Any Key To Continue') {
         prompt = [x, y, files[font], size, horizontal, vertical, color >>> 0];
       }
@@ -53,6 +54,26 @@ function frame(x = 0, y = 0, click = false, anyKey = false) {
   labels.length = sprites.length = boxes.length = sounds.length = 0;
   return game._frame(Math.round(tick++ * 1000 / 60), x, y, click, click, anyKey);
 }
+function spawnDrop(chance) {
+  // Roll the drop type, then place it directly above the ship.
+  const rolls = [chance, 0.495];
+  Math.random = () => rolls.shift() ?? 0.44;
+  frame();
+  Math.random = () => 0.44;
+}
+function tap(key) {
+  game._keyboard(key, 1);
+  frame();
+  game._keyboard(key, 0);
+  frame();
+}
+function waitForSound(name) {
+  for (let i = 0; i < 50; i++) {
+    if (sounds.some(([file, action]) => file === name && action === 'trigger')) return;
+    frame();
+  }
+  assert.fail('Expected ' + name);
+}
 try {
   game._setupGame();
   // StartScreen.pde draws only the centered text and a fading black overlay.
@@ -67,8 +88,12 @@ try {
   assert.equal(frame(768, 375, true), 1, 'Clicking the intro should only focus the canvas');
   assert.equal(frame(0, 0, false, true), 2);
   assert.ok(sprites.includes('Main Menu.png') && labels.includes('Play Game'));
+  // Put one small alien in the firing lane just after the minigun runs out.
+  const firstAlien = [0.495, 0.60];
+  Math.random = () => firstAlien.shift() ?? 0.49;
   assert.equal(frame(768, 375, true), 5);
   for (let i = 0; i < 290; i++) frame();
+  Math.random = () => 0.44; // Leave the next drop empty until requested.
   game._keyboard(32, 1);
   frame();
   game._keyboard(32, 0);
@@ -80,7 +105,35 @@ try {
   assert.ok(labels.includes('Return To Game') && !labels.includes('Quit Game'));
   assert.equal(frame(768, 700, true), 7, 'Former Quit area must be inactive');
   assert.equal(frame(768, 400, true), 5);
-  console.log('Passed asset, intro, explosion and pause menu checks.');
+  for (let i = 0; i < 65; i++) frame(); // Resume countdown
+
+  spawnDrop(0.29);
+  for (let i = 0; i < 40; i++) frame();
+  tap(32);
+  waitForSound('MinigunActivate.mp3');
+  tap(81); // Q
+  game._keyboard(32, 1);
+  for (let i = 0; i < 199; i++) frame();
+  spawnDrop(0.065); // Fire the last round as a lightsaber drop spawns.
+  assert.ok(sounds.some(([file]) => file === 'Tyler1 End.mp3'), 'The minigun should end at 200 rounds');
+  game._keyboard(32, 0);
+  assert.ok(sprites.includes('Default Bullet.png'));
+  assert.equal(score, 0);
+  waitForSound('Hitmarker.wav');
+  assert.equal(score, 10, 'An in-flight round should still score an alien hit');
+  waitForSound('Equip Lightsaber.mp3');
+
+  tap(81);
+  for (let i = 0; i < 5; i++) tap(32);
+  for (let i = 0; i < 45; i++) frame();
+  spawnDrop(0.49);
+  tap(32);
+  assert.ok(!labels.includes('Lightsaber Yeet'), 'The sixth throw should unequip the lightsaber');
+  assert.ok(sprites.includes('Lightsaber.png'));
+  assert.equal(explosions.length, 47);
+  for (let i = 0; i < 45; i++) frame();
+  assert.ok(explosions.length > 47, 'The last lightsaber should detonate the bomb');
+  console.log('Passed asset, intro, explosion, pause menu and weapon depletion checks.');
 } finally {
   Math.random = originalRandom;
 }

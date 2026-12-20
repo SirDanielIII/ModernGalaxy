@@ -111,7 +111,7 @@ void UI() {
     text("Lightsaber Yeet", 1425, 845);
     textSize(30);
     fill(255, 77);
-    text(207-shotgunPellets, 1365, 910); //Bullets In Clip (Default)
+    text(6-shotgunPellets, 1365, 910); //Bullets In Clip (Default)
     text("6", 1480, 910);
   }
 

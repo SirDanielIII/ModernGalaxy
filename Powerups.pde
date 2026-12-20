@@ -97,7 +97,7 @@ void powerups() {
     powerupMinigun = false;
     useMinigun = false;
     powerupY = -50;
-    shotgunPellets = 201;
+    shotgunPellets = 0;
     dropVisible = true;
     shotgun = false;
     powerupShotgun = false;
@@ -124,33 +124,14 @@ void powerups() {
 //-----------------------------------------------------------------------------------------------------------------------------
 
 void powerupBulletCollision() {
-  if (useMinigun == false && useShotgun == false || useShotgun == true && secondaryGun == false) {
-    for (int i = 0; i < 100; i++) {
-      powerBulletHitbox = distance(bulletX[i], bulletY[i], powerupX, powerupY);
-      if (bulletVisible[i] == true && powerBulletHitbox < ballD[i]/2) {
-        bulletVisible[i] = false;
-        activatePowerups();
-      }
-    }
-  } else if (useMinigun == true && useShotgun == false) {
-    for (int i = 0; i < 200; i++) {
-      for (int e = 0; e < 100; e++) {
-        powerBulletHitbox = distance(bulletX[i], bulletY[i], powerupX, powerupY);
-        if (bulletVisible[i] == true && powerBulletHitbox < ballD[e]/2) {
-          bulletVisible[i] = false;
-          activatePowerups();
-        }
-      }
-    }
-  } else if (useMinigun == false && useShotgun == true) {
-    for (int i = 201; i < 207; i++) {
-      for (int e = 0; e < 100; e++) {
-        powerBulletHitbox = distance(bulletX[i], bulletY[i], powerupX, powerupY);
-        if (bulletVisible[i] == true && powerBulletHitbox < 150) {
-          bulletVisible[i] = false;
-          activatePowerups();
-        }
-      }
+  if (!bomb && !minigun && !shotgun) return;
+  for (int i = 0; i < bulletVisible.length; i++) {
+    if (!bulletVisible[i]) continue;
+    int radius = isLightsaber[i] ? 150 : 30;
+    if (distance(bulletX[i], bulletY[i], powerupX, powerupY) < radius) {
+      bulletVisible[i] = false;
+      activatePowerups();
+      return;
     }
   }
 }
@@ -166,7 +147,6 @@ void activatePowerups() {
   else if (minigun == true) {
     shotgun = false;
     powerupShotgun = false;
-    minigunBullets = 0;
     powerupMinigun = true;
     MinigunActivate.trigger();
   }
@@ -174,9 +154,7 @@ void activatePowerups() {
   else if (shotgun == true) {
     minigun = false;
     powerupMinigun = false;
-    shotgunPellets = 201;
     powerupShotgun = true;
-    resetShotgun = 0;
     EquipLightsaber.trigger();
   }
 }

@@ -36,7 +36,7 @@ def web_tab(tab):
                     r"std::array<\1, \3> \2;", source)
     source = source.replace(".length", ".size()")
     # Processing permits a field and a method with the same name.
-    source = re.sub(r"(?<!\.)\b(MainMenu|Settings|UI|pause|resetShotgun|keyPressed|mousePressed|dist)\(",
+    source = re.sub(r"(?<!\.)\b(MainMenu|Settings|UI|pause|keyPressed|mousePressed|dist)\(",
                     r"call_\1(", source)
     return f'#line 1 "{tab.name}"\n{source}\n'
 

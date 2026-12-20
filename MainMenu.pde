@@ -41,7 +41,8 @@ void MainMenu() {
   useShotgun = false;
   slowAliens = false;
   slowdownTime = 0;
-  resetShotgun = 0;
+  shotgunPellets = 0;
+  triggerReleased = true;
   generateBullets(); // Start generating bullets
   generateBalls(); // Start generating ballsd
   stage1AX = 0;

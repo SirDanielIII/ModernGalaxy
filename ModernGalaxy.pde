@@ -176,11 +176,12 @@ boolean CrackedMode = false;
 int bulletW = 10; //Horizontal radius of the bullet, i.e. width
 int bulletH = 15; //Vertical radius of the bullet, i.e. height
 int bulletSpeed = 20;
-int currentBullet = 0; //Index of the current bullet, loaded in the gun
-////Making The Bullets
+int currentBullet = 0; //Primary rounds fired since reload
+//Flight slots are independent of ammo counters and weapon selection.
 int[] bulletX = new int[208];
 int[] bulletY = new int[208];
-boolean[] bulletVisible= new boolean[208];
+boolean[] bulletVisible = new boolean[208];
+boolean[] isLightsaber = new boolean[208];
 boolean triggerReleased = true;
 //--------------------------|
 //Ball Setup
@@ -189,7 +190,6 @@ int [] ballX = new int[150];
 int [] ballY = new int[150];
 int [] ballD = new int[150]; //Random Diameter Of Balls 
 int ballSpeed = 4;
-int dist; //Distance Between The Current Bullet And Ball
 boolean[] ballVisible = new boolean[150];
 //--------------------------|
 //Distance Function For Bullet Collision
@@ -201,7 +201,6 @@ float powerupChance; //Determine When They Spawn
 int powerupX; //Random X Spawn Of Powerup
 int powerupY;
 int powerHitbox;
-int powerBulletHitbox;
 boolean dropVisible = true;
 ////List Of Powerups
 boolean secondaryGun = false;
@@ -221,13 +220,12 @@ boolean useMinigun = false;
 //////Shotgun
 boolean shotgun = false;
 PImage Shotgun;
-int shotgunPellets = 201;
+int shotgunPellets = 0;
 boolean powerupShotgun = false;
 boolean useShotgun = false;
 boolean slowAliens = false;
 PImage ShotgunPellet;
 int slowdownTime = 0;
-int resetShotgun = 0;
 //-----------------------------------------------------------------------------------------------------------------------------
 void setup() {
   size(1536, 960, P2D); //16:10 Aspect Ratio + GPU Rendering
@@ -426,7 +424,6 @@ void draw() {
       shipCollision();
     }
     BulletsGameField(); //Draws Bullets On The Game Field
-    resetShotgun();
     moveBalls();
     moveShip(); //Move Ship With W, A, S, D
     UI();

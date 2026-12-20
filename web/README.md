@@ -11,7 +11,7 @@ python -m http.server 8737 --bind 127.0.0.1 --directory web
 
 Open the [iframe preview](http://127.0.0.1:8737/preview.html) or [standalone game](http://127.0.0.1:8737/dist/). Click inside the iframe to focus it, then press any key to continue. Browsers may delay the startup sound until the first interaction. The game pauses when the canvas loses focus during play.
 
-After building, run `node web/test.mjs` from the repository root to compare the deployed assets with the originals and check the intro, rocket explosion, pause menu and resume action.
+After building, run `node web/test.mjs` from the repository root to compare the deployed assets with the originals and check the intro, rocket explosion, pause menu, resume action and power-up shots after ammo runs out.
 
 ## Deploy
 
