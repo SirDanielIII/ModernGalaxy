@@ -15,7 +15,7 @@ After building, run `node web/test.mjs` from the repository root to compare the 
 
 ## Deploy
 
-Copy the contents of `web/dist/` to a static web directory. Keep the filenames, spaces, capitalization and `data/` subfolder intact. Use the [iframe snippet](../README.md#embed-on-a-website) with the path you chose. The canvas scales from 1536 × 960 to fit its container.
+Copy the contents of `web/dist/` to a static web directory. Keep the filenames, spaces, capitalization and `data/` subfolder intact. Use the [iframe snippet](../README.md#embed-the-game-on-a-website) with the path you chose. The canvas scales from 1536 × 960 to fit its container.
 
 Serve over HTTP or HTTPS with `.wasm` as `application/wasm`, `.mjs` and `.js` as JavaScript, and `.json` as JSON. Make sure the host serves assets directly and does not rewrite them to a landing page. No archive, compression step, CDN, Java installation or Processing plugin is required to play. Images, fonts and audio are copied unchanged. Audio loads on demand.
 
