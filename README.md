@@ -16,7 +16,14 @@ We started with three templates for [shooting bullets](Bullets.pde), dropping ba
 
 ## How to play
 
-Use the mouse for menus. Click **Play Game** and wait for the three-second countdown. You start with three lives and 100 shots in your primary weapon. Dodge the aliens and see how long you can survive. A hit costs one life and gives you about two seconds of invulnerability.
+Click **Play Game** and wait for the three-second countdown. You start with three lives and 100 shots. Dodge the aliens and see how long you can survive.
+
+[![Modern Galaxy's Controls screen showing keyboard and mouse controls, how to catch or shoot each power-up, and alien point values](data/How%20To%20Play.png)](data/How%20To%20Play.png)
+
+<details>
+<summary>Read the controls and power-up guide as text</summary>
+
+Use the mouse for menus. A hit costs one life and gives you about two seconds of invulnerability.
 
 Select **Mouse Controls** in **Settings** if you'd like the ship to follow the pointer. You still use the keyboard to reload and switch weapons.
 
@@ -42,6 +49,8 @@ Every [power-up](Powerups.pde) comes down on a parachute. Flying into a drop ear
 | Shotgun | Halve alien speed for about four seconds | Get six lightsaber shots |
 
 You can carry one secondary weapon at a time. If you already have a minigun and want to keep it, catch the shotgun for the slowdown.
+
+</details>
 
 ### Stages, scoring and themes
 
