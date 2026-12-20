@@ -1,11 +1,13 @@
 // Stream long tracks. Decode short Minim samples once so repeated shots can overlap.
 export function audio(files) {
   const tracks = new Map(), buffers = new Map();
-  let context;
+  // Start the boot sound on the intro when autoplay is allowed.
+  const context = new AudioContext();
+  let interacted = false;
   const url = id => 'data/' + encodeURIComponent(files[id]);
 
   function unlock() {
-    if (!context) context = new AudioContext();
+    interacted = true;
     if (context.state === 'suspended') context.resume();
   }
 
@@ -25,7 +27,7 @@ export function audio(files) {
   }
 
   function sound(id, action) {
-    if (!context) return false;
+    if (!interacted && context.state !== 'running') return false;
     if (action === 'trigger') { trigger(id); return; }
     if (!tracks.has(id)) {
       if (action !== 'play') return false;
@@ -47,5 +49,5 @@ export function audio(files) {
         break;
     }
   }
-  return { unlock, sound, suspend: () => context?.suspend() };
+  return { unlock, sound, suspend: () => context.suspend() };
 }

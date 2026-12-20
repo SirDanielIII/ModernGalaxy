@@ -21,11 +21,11 @@ Extract the [v1.02 web ZIP](https://github.com/SirDanielIII/Modern_Galaxy/releas
 </iframe>
 ```
 
-The browser scales the 1536 × 960 playfield to fit the iframe. Click inside the game to focus the keyboard and enable sound. During play, switching away pauses the game. The web pause menu has **Return To Game**, **Controls** and **Settings**. After Game Over, click **To Main Menu** to start another run.
+The browser scales the 1536 × 960 playfield to fit the iframe. Click inside the game to focus it, then press any key to reach the main menu. Browsers may delay the startup sound until the first interaction. During play, switching away pauses the game. The web pause menu has **Return To Game**, **Controls** and **Settings**. After Game Over, click **To Main Menu** to start another run.
 
 ### Build and preview
 
-The [v1.02 Processing project](https://github.com/SirDanielIII/Modern_Galaxy/releases/download/v1.02/ModernGalaxy-1.02.zip) includes the web build tools. Use Python 3.10 or newer and the Emscripten SDK. The builder looks for `EMSDK` and defaults to `C:\Tools\emsdk`. Run these commands from the `ModernGalaxy` folder.
+Use the [web build tools on main](https://github.com/SirDanielIII/Modern_Galaxy/tree/main/web) to build the game with the original Processing intro. Use Python 3.10 or newer and the Emscripten SDK. The builder looks for `EMSDK` and defaults to `C:\Tools\emsdk`. Run these commands from the repository root.
 
 ```powershell
 python web/build.py

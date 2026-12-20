@@ -19,7 +19,7 @@ async function start() {
   game._setupGame();
   status.remove();
 
-  const screens = ['', 'Welcome', 'Main menu', 'Controls', 'Settings', 'Playing', 'Game over', 'Paused'];
+  const screens = ['', 'Press Any Key To Continue', 'Main menu', 'Controls', 'Settings', 'Playing', 'Game over', 'Paused'];
   const keys = new Set(), released = new Set();
   let x = 0, y = 0, held = false, click = false, anyKey = false;
   let screen = 0;
@@ -81,7 +81,7 @@ async function start() {
       if (screen !== next) {
         screen = next;
         canvas.setAttribute('aria-label', 'Modern Galaxy — ' + screens[screen]);
-        canvas.style.cursor = screen === 5 ? 'crosshair' : 'pointer';
+        canvas.style.cursor = screen === 5 ? 'crosshair' : screen === 1 ? 'default' : 'pointer';
       }
       for (const code of released) {
         game._keyboard(code, 0);
@@ -101,5 +101,5 @@ async function start() {
 
 start().catch(error => {
   console.error(error);
-  status.firstElementChild.textContent = 'Could not load Modern Galaxy. Check the game files and reload.';
+  status.textContent = 'Could not load Modern Galaxy. Check the game files and reload.';
 });

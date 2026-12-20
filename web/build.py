@@ -26,16 +26,6 @@ def web_tab(tab):
         source = source.replace("boolean[] keys;", "boolean keys[10];")
         source = source.replace("keys=new boolean[10];", "")
         source = source.replace("minim = new Minim(this);", "")
-        source = source.replace("if (keyPressed == true)", "if (keyPressed || mousePressed)")
-        # A tap on the welcome screen should never click through to Play.
-        source = source.replace("EnterGame.trigger();\n      state = 2;",
-                                "EnterGame.trigger();\n      state = 2;\n      return;")
-    if tab.name == "StartScreen.pde":
-        source = source.replace("textFont(Retro);", "imageMode(CORNER);\n  image(MainMenu, 0, 0);\n  textFont(Retro);")
-        source = source.replace('textSize(75)', 'textSize(48)')
-        source = source.replace('text("Press Any Key To Continue", width/2, height/2);',
-                                'image(RetroShip, 708, 420);\n  text("Click or press any key", 768, 650);')
-        source = source.replace("Windows7.play();", "if (keyPressed || mousePressed) Windows7.play();")
     if tab.name == "GameOver.pde":
         source = source.replace('"Your Highscore:" + " " + Highscore', '"Your Highscore: " + str(Highscore)')
         source = source.replace('"You Lasted:" + " " + minutes', '"You Lasted: " + minutes')

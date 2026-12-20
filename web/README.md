@@ -9,9 +9,9 @@ python web/build.py
 python -m http.server 8737 --bind 127.0.0.1 --directory web
 ```
 
-Open the [iframe preview](http://127.0.0.1:8737/preview.html) or [standalone game](http://127.0.0.1:8737/dist/). Click inside the game to start. Browser audio needs a user gesture. The game pauses when the canvas loses focus during play.
+Open the [iframe preview](http://127.0.0.1:8737/preview.html) or [standalone game](http://127.0.0.1:8737/dist/). Click inside the iframe to focus it, then press any key to continue. Browsers may delay the startup sound until the first interaction. The game pauses when the canvas loses focus during play.
 
-After building, run `node web/test.mjs` from the repository root to compare the deployed assets with the originals and check the compiled rocket explosion, pause menu and resume action.
+After building, run `node web/test.mjs` from the repository root to compare the deployed assets with the originals and check the intro, rocket explosion, pause menu and resume action.
 
 ## Deploy
 
@@ -21,6 +21,6 @@ Serve over HTTP or HTTPS with `.wasm` as `application/wasm`, `.mjs` and `.js` as
 
 ## How it works
 
-`build.py` adapts the syntax of this project's Processing tabs into a temporary C++ include under `.build/`. It also adapts the welcome screen and removes the web pause menu's Quit control. The original desktop tabs remain the source of the game rules. Rebuild after editing them. New Processing APIs or changes to the menu code may require matching changes to the builder and `game.cpp`.
+`build.py` adapts the syntax of this project's Processing tabs into a temporary C++ include under `.build/`. The web game uses the original `StartScreen.pde` and omits the Quit control in the pause menu. Rebuild after editing the desktop tabs. New Processing APIs or changes to the menu code may require matching changes to the builder and `game.cpp`.
 
 Emscripten compiles the sketch and its Processing compatibility code to `galaxy.wasm`. The browser supplies Canvas drawing, the two original VLW bitmap fonts, input and browser audio in place of desktop Minim. The game updates at 60 steps per second.
